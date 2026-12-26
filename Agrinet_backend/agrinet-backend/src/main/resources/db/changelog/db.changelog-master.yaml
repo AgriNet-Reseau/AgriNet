@@ -28,3 +28,5 @@ databaseChangeLog:
                   constraints:
                     nullable: false
 
+  - include:
+      file: db/changelog/c05-001-notification.yaml
