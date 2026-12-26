@@ -13,11 +13,21 @@ Projet généré par Yowyob Initializr.
 
 ## Démarrer
 
+Prérequis : Java 21 et Docker. Maven n'est pas nécessaire, le wrapper `./mvnw` le télécharge.
+
 ```bash
-cp .env.example .env
-mvn test
-mvn spring-boot:run
+cp .env.example .env            # puis renseigner KERNEL_API_KEY (jamais commité)
+docker compose up -d postgres   # PostgreSQL local sur le port DB_PORT
+./mvnw test
+set -a; . ./.env; set +a        # Spring Boot ne lit pas .env tout seul
+./mvnw spring-boot:run
 ```
+
+Vérification : `http://localhost:8080/actuator/health` doit répondre `UP`, Swagger est sur
+`http://localhost:8080/swagger-ui.html`.
+
+Si un PostgreSQL tourne déjà sur la machine (port 5432 occupé), mettre `DB_PORT=5433` dans `.env` :
+le conteneur est alors exposé sur ce port et l'application s'y connecte.
 
 ## Kernel
 

@@ -1,9 +1,12 @@
-name: Publish Docker image
+name: Publish frontend image
 
 on:
   push:
     branches: [main]
     tags: ["v*.*.*"]
+    paths:
+      - "Agrinet_frontend/agrinet-frontend/**"
+      - ".github/workflows/publish-frontend.yml"
   workflow_dispatch:
 
 jobs:
@@ -22,12 +25,11 @@ jobs:
           password: ${{ secrets.GITHUB_TOKEN }}
       - id: meta
         run: |
-          repository="${GITHUB_REPOSITORY,,}"
-          printf 'image=ghcr.io/%s\n' "$repository" >> "$GITHUB_OUTPUT"
+          printf 'image=ghcr.io/%s/agrinet-frontend\n' "${GITHUB_REPOSITORY_OWNER,,}" >> "$GITHUB_OUTPUT"
           printf 'sha=sha-%s\n' "${GITHUB_SHA:0:7}" >> "$GITHUB_OUTPUT"
       - uses: docker/build-push-action@v6
         with:
-          context: .
+          context: Agrinet_frontend/agrinet-frontend
           push: true
           tags: |
             ${{ steps.meta.outputs.image }}:${{ steps.meta.outputs.sha }}

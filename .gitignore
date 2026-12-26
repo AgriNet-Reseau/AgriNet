@@ -1,0 +1,24 @@
+# Secrets et configuration locale : jamais dans Git
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# Backend (Maven)
+target/
+!.mvn/wrapper/maven-wrapper.jar
+
+# Frontend (Next.js)
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+
+# Editeurs et systeme
+.idea/
+.vscode/
+*.iml
+.DS_Store
+
+# Généré par Next.js à chaque build/typegen
+next-env.d.ts
