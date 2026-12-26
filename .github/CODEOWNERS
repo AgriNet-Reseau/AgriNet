@@ -1,0 +1,21 @@
+# Propriétaires de code : leur approbation est exigée quand une PR touche ces chemins
+# (si "Require review from Code Owners" est activé dans la protection de branche).
+# La règle la plus basse qui correspond l'emporte.
+#
+# Ne listez ici que des comptes ou équipes GitHub qui existent et ont accès en écriture au dépôt,
+# sinon la ligne est ignorée. Remplacez les commentaires par les équipes de l'organisation
+# AgriNet-Reseau une fois créées (Settings > Teams), ex. @AgriNet-Reseau/cellule-01.
+
+# CI/CD, conventions de PR et infrastructure de production : pilote (cellule-01 à ajouter)
+/.github/                                        @zoom-BT
+/Agrinet_backend/agrinet-backend/docker-compose.prod.yml   @zoom-BT
+/Agrinet_frontend/agrinet-frontend/docker-compose.prod.yml @zoom-BT
+/Agrinet_backend/agrinet-backend/.yowyob/        @zoom-BT
+/Agrinet_frontend/agrinet-frontend/.yowyob/      @zoom-BT
+
+# Domaines métier : à compléter avec les équipes quand elles existent
+# /Agrinet_backend/agrinet-backend/src/main/java/com/yowyob/agrinet/identity/     @AgriNet-Reseau/cellule-02
+# /Agrinet_backend/agrinet-backend/src/main/java/com/yowyob/agrinet/parcelle/     @AgriNet-Reseau/cellule-03
+# /Agrinet_backend/agrinet-backend/src/main/java/com/yowyob/agrinet/payment/      @AgriNet-Reseau/cellule-04
+# /Agrinet_backend/agrinet-backend/src/main/java/com/yowyob/agrinet/marketplace/  @AgriNet-Reseau/cellule-04
+# /Agrinet_backend/agrinet-backend/src/main/java/com/yowyob/agrinet/content/      @AgriNet-Reseau/cellule-05
