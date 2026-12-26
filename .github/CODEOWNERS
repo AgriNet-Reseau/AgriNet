@@ -6,12 +6,12 @@
 # sinon la ligne est ignorée. Remplacez les commentaires par les équipes de l'organisation
 # AgriNet-Reseau une fois créées (Settings > Teams), ex. @AgriNet-Reseau/cellule-01.
 
-# CI/CD, conventions de PR et infrastructure de production : pilote (cellule-01 à ajouter)
-/.github/                                        @zoom-BT
-/Agrinet_backend/agrinet-backend/docker-compose.prod.yml   @zoom-BT
-/Agrinet_frontend/agrinet-frontend/docker-compose.prod.yml @zoom-BT
-/Agrinet_backend/agrinet-backend/.yowyob/        @zoom-BT
-/Agrinet_frontend/agrinet-frontend/.yowyob/      @zoom-BT
+# CI/CD, conventions de PR et infrastructure de production : cellule-01 (kamayaaesp, admin du dépôt)
+/.github/                                        @kamayaaesp
+/Agrinet_backend/agrinet-backend/docker-compose.prod.yml   @kamayaaesp
+/Agrinet_frontend/agrinet-frontend/docker-compose.prod.yml @kamayaaesp
+/Agrinet_backend/agrinet-backend/.yowyob/        @kamayaaesp
+/Agrinet_frontend/agrinet-frontend/.yowyob/      @kamayaaesp
 
 # Domaines métier : à compléter avec les équipes quand elles existent
 # /Agrinet_backend/agrinet-backend/src/main/java/com/yowyob/agrinet/identity/     @AgriNet-Reseau/cellule-02
