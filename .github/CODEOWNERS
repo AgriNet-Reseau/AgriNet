@@ -6,12 +6,12 @@
 # sinon la ligne est ignorée. Remplacez les commentaires par les équipes de l'organisation
 # AgriNet-Reseau une fois créées (Settings > Teams), ex. @AgriNet-Reseau/cellule-01.
 
-# CI/CD, conventions de PR et infrastructure de production : cellule-01 (kamayaaesp, Ryoki-tenkai)
-/.github/                                        @kamayaaesp @Ryoki-tenkai
-/Agrinet_backend/agrinet-backend/docker-compose.prod.yml   @kamayaaesp @Ryoki-tenkai
-/Agrinet_frontend/agrinet-frontend/docker-compose.prod.yml @kamayaaesp @Ryoki-tenkai
-/Agrinet_backend/agrinet-backend/.yowyob/        @kamayaaesp @Ryoki-tenkai
-/Agrinet_frontend/agrinet-frontend/.yowyob/      @kamayaaesp @Ryoki-tenkai
+# CI/CD, conventions de PR et infrastructure de production : cellule-01 (kamayaaesp, Ryoki-tenkai, LAPIQURES)
+/.github/                                        @kamayaaesp @Ryoki-tenkai @LAPIQURES
+/Agrinet_backend/agrinet-backend/docker-compose.prod.yml   @kamayaaesp @Ryoki-tenkai @LAPIQURES
+/Agrinet_frontend/agrinet-frontend/docker-compose.prod.yml @kamayaaesp @Ryoki-tenkai @LAPIQURES
+/Agrinet_backend/agrinet-backend/.yowyob/        @kamayaaesp @Ryoki-tenkai @LAPIQURES
+/Agrinet_frontend/agrinet-frontend/.yowyob/      @kamayaaesp @Ryoki-tenkai @LAPIQURES
 
 # Domaines métier : à compléter avec les équipes quand elles existent
 # /Agrinet_backend/agrinet-backend/src/main/java/com/yowyob/agrinet/identity/     @AgriNet-Reseau/cellule-02
