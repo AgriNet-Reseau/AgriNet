@@ -30,3 +30,5 @@ databaseChangeLog:
 
   - include:
       file: db/changelog/c05-001-notification.yaml
+  - include:
+      file: db/changelog/c05-002-modele.sql
