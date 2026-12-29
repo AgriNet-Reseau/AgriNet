@@ -1,25 +1,22 @@
-name: Deploy frontend
+name: Deploy
 
 on:
   workflow_run:
-    workflows: ["Publish frontend image"]
+    workflows: ["Publish Docker image"]
     types: [completed]
     branches: [main]
   workflow_dispatch:
 
 concurrency:
-  group: compose-${{ vars.FRONTEND_DEPLOY_HOST }}-${{ vars.FRONTEND_DEPLOY_CONTAINER }}
+  group: compose-${{ vars.DEPLOY_HOST }}-${{ vars.DEPLOY_CONTAINER }}
   cancel-in-progress: false
 
 jobs:
   deploy:
     # Ce fichier existe aussi dans le dépôt mère externe. Seul le miroir officiel déploie.
-    if: ${{ github.repository_owner == 'yowyob' && (github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success') && vars.FRONTEND_DEPLOY_HOST != '' && vars.FRONTEND_DEPLOY_USER != '' && vars.FRONTEND_DEPLOY_DIR != '' && vars.FRONTEND_DEPLOY_SERVICE != '' && vars.FRONTEND_DEPLOY_CONTAINER != '' }}
+    if: ${{ github.repository_owner == 'yowyob' && (github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success') && vars.DEPLOY_HOST != '' && vars.DEPLOY_USER != '' && vars.DEPLOY_DIR != '' && vars.DEPLOY_SERVICE != '' && vars.DEPLOY_CONTAINER != '' }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
-    defaults:
-      run:
-        working-directory: Agrinet_frontend/agrinet-frontend
     environment: production
     permissions:
       contents: read
@@ -34,7 +31,7 @@ jobs:
         id: image
         env:
           COMMIT_SHA: ${{ github.event.workflow_run.head_sha || github.sha }}
-          IMAGE_REPOSITORY: ghcr.io/${{ github.repository_owner }}/agrinet-frontend
+          IMAGE_REPOSITORY: ghcr.io/${{ github.repository }}
         run: printf 'value=%s:sha-%s\n' "${IMAGE_REPOSITORY,,}" "${COMMIT_SHA:0:7}" >> "$GITHUB_OUTPUT"
 
       - name: Configure pinned SSH host
@@ -52,17 +49,17 @@ jobs:
       - name: Verify application contract
         env:
           APP_IMAGE: ${{ steps.image.outputs.value }}
-          COMPOSE_FILE: ${{ vars.FRONTEND_DEPLOY_COMPOSE_FILE || 'docker-compose.prod.yml' }}
-          SERVICE_NAME: ${{ vars.FRONTEND_DEPLOY_SERVICE }}
-          CONTAINER_NAME: ${{ vars.FRONTEND_DEPLOY_CONTAINER }}
+          COMPOSE_FILE: ${{ vars.DEPLOY_COMPOSE_FILE || 'docker-compose.prod.yml' }}
+          SERVICE_NAME: ${{ vars.DEPLOY_SERVICE }}
+          CONTAINER_NAME: ${{ vars.DEPLOY_CONTAINER }}
         run: |
           bash scripts/check-production-compose.sh . "$COMPOSE_FILE" "$SERVICE_NAME" "$CONTAINER_NAME"
 
       - name: Upload versioned deployment descriptors
         env:
-          SSH_TARGET: ${{ vars.FRONTEND_DEPLOY_USER }}@${{ vars.FRONTEND_DEPLOY_HOST }}
-          DEPLOY_DIR: ${{ vars.FRONTEND_DEPLOY_DIR }}
-          COMPOSE_FILE: ${{ vars.FRONTEND_DEPLOY_COMPOSE_FILE || 'docker-compose.prod.yml' }}
+          SSH_TARGET: ${{ vars.DEPLOY_USER }}@${{ vars.DEPLOY_HOST }}
+          DEPLOY_DIR: ${{ vars.DEPLOY_DIR }}
+          COMPOSE_FILE: ${{ vars.DEPLOY_COMPOSE_FILE || 'docker-compose.prod.yml' }}
         run: |
           ssh -i ~/.ssh/deploy_key "$SSH_TARGET" "mkdir -p '$DEPLOY_DIR/.yowyob'"
           scp -i ~/.ssh/deploy_key "$COMPOSE_FILE" "$SSH_TARGET:$DEPLOY_DIR/$COMPOSE_FILE.next"
@@ -78,18 +75,18 @@ jobs:
       - name: Authenticate server to private GHCR
         env:
           GHCR_TOKEN: ${{ github.token }}
-          SSH_TARGET: ${{ vars.FRONTEND_DEPLOY_USER }}@${{ vars.FRONTEND_DEPLOY_HOST }}
+          SSH_TARGET: ${{ vars.DEPLOY_USER }}@${{ vars.DEPLOY_HOST }}
         run: printf '%s' "$GHCR_TOKEN" | ssh -i ~/.ssh/deploy_key "$SSH_TARGET" "docker login ghcr.io -u '${{ github.actor }}' --password-stdin"
 
       - name: Deploy through the central engine
         env:
-          SSH_TARGET: ${{ vars.FRONTEND_DEPLOY_USER }}@${{ vars.FRONTEND_DEPLOY_HOST }}
-          DEPLOY_DIR: ${{ vars.FRONTEND_DEPLOY_DIR }}
+          SSH_TARGET: ${{ vars.DEPLOY_USER }}@${{ vars.DEPLOY_HOST }}
+          DEPLOY_DIR: ${{ vars.DEPLOY_DIR }}
           APP_IMAGE: ${{ steps.image.outputs.value }}
-          COMPOSE_FILE: ${{ vars.FRONTEND_DEPLOY_COMPOSE_FILE || 'docker-compose.prod.yml' }}
-          SERVICE_NAME: ${{ vars.FRONTEND_DEPLOY_SERVICE }}
-          CONTAINER_NAME: ${{ vars.FRONTEND_DEPLOY_CONTAINER }}
-          HEALTH_URL: ${{ vars.FRONTEND_DEPLOY_HEALTH_URL }}
+          COMPOSE_FILE: ${{ vars.DEPLOY_COMPOSE_FILE || 'docker-compose.prod.yml' }}
+          SERVICE_NAME: ${{ vars.DEPLOY_SERVICE }}
+          CONTAINER_NAME: ${{ vars.DEPLOY_CONTAINER }}
+          HEALTH_URL: ${{ vars.DEPLOY_HEALTH_URL }}
         run: |
           args=(
             /home/gi/deployment-platform/bin/deploy-compose.sh
@@ -108,8 +105,8 @@ jobs:
         if: always()
         env:
           APP_IMAGE: ${{ steps.image.outputs.value }}
-          CONTAINER_NAME: ${{ vars.FRONTEND_DEPLOY_CONTAINER }}
-          HEALTH_URL: ${{ vars.FRONTEND_DEPLOY_HEALTH_URL }}
+          CONTAINER_NAME: ${{ vars.DEPLOY_CONTAINER }}
+          HEALTH_URL: ${{ vars.DEPLOY_HEALTH_URL }}
         run: |
           {
             echo '## Docker Compose deployment'
