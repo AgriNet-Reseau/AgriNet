@@ -1,0 +1,79 @@
+{
+  "Metadata": {
+    "title": "AgriNet — the farming network",
+    "description": "Learn, buy and grow: the agri-food platform built on Yowyob."
+  },
+  "Nav": {
+    "seFormer": "Learn",
+    "acheter": "Buy",
+    "cultiver": "Grow",
+    "developers": "Developers",
+    "connexion": "Sign in",
+    "espace": "My space",
+    "langue": "Language"
+  },
+  "Home": {
+    "eyebrow": "Agri-food platform",
+    "title": "The network connecting those who learn, grow and buy",
+    "subtitle": "Pick your path: AgriNet supports you from training all the way to selling your harvest.",
+    "parcours": {
+      "seFormer": {
+        "title": "Learn",
+        "description": "Crop guides, courses and a forum to improve your farming."
+      },
+      "acheter": {
+        "title": "Buy",
+        "description": "Produce sold directly by farmers and cooperatives."
+      },
+      "cultiver": {
+        "title": "Grow",
+        "description": "Track your plots, seasons and stock from a single dashboard."
+      }
+    },
+    "decouvrir": "Explore"
+  },
+  "Connexion": {
+    "title": "Sign in to AgriNet",
+    "description": "AgriNet has no local accounts: sign-in and sign-up go through Yowyob OneID (passkey, phone or password).",
+    "bouton": "Sign in with OneID",
+    "inscription": "No OneID account yet? You can sign up on the same page.",
+    "indisponible": "Sign-in will be enabled once the application is approved on DevStarter."
+  },
+  "Espace": {
+    "title": "My space",
+    "description": "Your AgriNet dashboard. Each team's modules will appear here.",
+    "securite": "Manage my account security",
+    "securiteAide": "Passkeys, open sessions, connected apps: everything is managed on Yowyob My account."
+  },
+  "Developers": {
+    "eyebrow": "Developer portal",
+    "title": "Build with the AgriNet APIs",
+    "intro": "AgriNet exposes its farming data (plots, catalogue, content) to applications in the Yowyob ecosystem.",
+    "inscription": "Sign up with OneID",
+    "connexion": "Sign in with OneID",
+    "indisponible": "Sign-up opens once the application is approved on DevStarter.",
+    "apis": {
+      "title": "APIs open for discovery",
+      "description": "The OpenAPI contract catalogue for each domain will be published here, with examples and a sandbox."
+    },
+    "acces": {
+      "title": "Access conditions",
+      "description": "A newly registered account has no production access by default. Access is granted after choosing an organization and approval."
+    },
+    "premierAppel": {
+      "title": "First call",
+      "description": "Every request carries your application identifier and the signed-in person's token."
+    },
+    "contact": {
+      "title": "Support",
+      "description": "A question about integration? Contact the AgriNet team (address to be announced)."
+    }
+  },
+  "Placeholder": {
+    "enConstruction": "This page is under construction.",
+    "responsable": "Owner: {binome}"
+  },
+  "Footer": {
+    "projet": "ENSPY 4GI project — built on Yowyob."
+  }
+}

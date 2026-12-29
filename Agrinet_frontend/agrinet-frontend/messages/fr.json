@@ -1,0 +1,79 @@
+{
+  "Metadata": {
+    "title": "AgriNet — le réseau agricole",
+    "description": "Se former, acheter et cultiver : la plateforme agri-food construite sur Yowyob."
+  },
+  "Nav": {
+    "seFormer": "Se former",
+    "acheter": "Acheter",
+    "cultiver": "Cultiver",
+    "developers": "Développeurs",
+    "connexion": "Se connecter",
+    "espace": "Mon espace",
+    "langue": "Langue"
+  },
+  "Home": {
+    "eyebrow": "Plateforme agri-food",
+    "title": "Le réseau qui relie ceux qui apprennent, cultivent et achètent",
+    "subtitle": "Choisissez votre parcours : AgriNet vous accompagne de la formation jusqu'à la vente de vos récoltes.",
+    "parcours": {
+      "seFormer": {
+        "title": "Se former",
+        "description": "Fiches filières, formations et forum pour progresser dans vos cultures."
+      },
+      "acheter": {
+        "title": "Acheter",
+        "description": "Des produits vendus directement par les producteurs et les coopératives."
+      },
+      "cultiver": {
+        "title": "Cultiver",
+        "description": "Suivez vos parcelles, vos campagnes et votre stock depuis un seul tableau de bord."
+      }
+    },
+    "decouvrir": "Découvrir"
+  },
+  "Connexion": {
+    "title": "Se connecter à AgriNet",
+    "description": "AgriNet n'a pas de compte local : la connexion et l'inscription passent par Yowyob OneID (clé d'accès, téléphone ou mot de passe).",
+    "bouton": "Se connecter avec OneID",
+    "inscription": "Pas encore de compte OneID ? L'inscription se fait sur la même page.",
+    "indisponible": "La connexion sera active dès la validation de l'application sur DevStarter."
+  },
+  "Espace": {
+    "title": "Mon espace",
+    "description": "Votre tableau de bord AgriNet. Les modules de chaque binôme apparaîtront ici.",
+    "securite": "Gérer la sécurité de mon compte",
+    "securiteAide": "Clés d'accès, sessions ouvertes, applications connectées : tout se gère sur Mon compte Yowyob."
+  },
+  "Developers": {
+    "eyebrow": "Portail développeurs",
+    "title": "Construire avec les API AgriNet",
+    "intro": "AgriNet expose ses données agricoles (parcelles, catalogue, contenus) aux applications de l'écosystème Yowyob.",
+    "inscription": "S'inscrire avec OneID",
+    "connexion": "Se connecter avec OneID",
+    "indisponible": "Inscription ouverte dès la validation de l'application sur DevStarter.",
+    "apis": {
+      "title": "API ouvertes à la découverte",
+      "description": "Le catalogue des contrats OpenAPI de chaque domaine sera publié ici, avec exemples et bac à sable."
+    },
+    "acces": {
+      "title": "Conditions d'accès",
+      "description": "Un compte nouvellement inscrit n'a aucun accès production par défaut. L'accès s'obtient après choix de l'organisation et validation."
+    },
+    "premierAppel": {
+      "title": "Premier appel",
+      "description": "Toutes les requêtes portent l'identifiant de votre application et le jeton de la personne connectée."
+    },
+    "contact": {
+      "title": "Assistance",
+      "description": "Une question sur l'intégration ? Contactez l'équipe AgriNet (adresse à communiquer)."
+    }
+  },
+  "Placeholder": {
+    "enConstruction": "Cette page est en construction.",
+    "responsable": "Responsable : {binome}"
+  },
+  "Footer": {
+    "projet": "Projet ENSPY 4GI — construit sur Yowyob."
+  }
+}
