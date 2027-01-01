@@ -1,0 +1,9 @@
+.entete{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:6px}
+.etapes{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));text-align:center;gap:8px}
+.rond,.ok{display:grid;place-items:center;width:28px;height:28px;margin:0 auto 6px;border-radius:99px;background:#f4f6f5;color:#5c6e64}
+.ok{background:#287a4e;color:#fff}
+.zone{background:#eef8f2;color:#16422c;border-radius:14px;padding:15px;display:grid;gap:8px}
+.boutons{display:flex;flex-wrap:wrap;gap:8px}
+.plein,.contour{border:1px solid #16422c;border-radius:999px;padding:9px 15px;font:600 13px/18px Inter,system-ui,sans-serif;cursor:pointer;background:#16422c;color:#fff}
+.contour{background:#fff;color:#16422c}
+.defile{overflow-x:auto}.defile table{width:100%;border-collapse:collapse;white-space:nowrap}.defile th,.defile td{text-align:left;padding:10px 8px}.defile th{background:#f8faf9;color:#5c6e64}
